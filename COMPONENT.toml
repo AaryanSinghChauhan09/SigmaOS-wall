@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-wall"
+tier = 2
+stability = "beta"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "wall(1)-compatible message broadcast to all users"
+upstream = []
+
+[contract]
+provides = ["wall", "sigmaos-wall"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test; byte-identical stdout/stderr/exit status vs util-linux wall 2.39.3 across the option surface and error paths"
+next_milestone = "Maintained"
