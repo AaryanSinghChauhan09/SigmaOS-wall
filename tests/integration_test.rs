@@ -16,7 +16,7 @@ fn wall(args: &[&str]) -> std::process::Output {
 #[test]
 fn test_careful_plain_line_padded_to_79() {
     let mut out = Vec::new();
-    fputs_careful(&mut out, b"hello\n");
+    fputs_careful(&mut out, b"hello\n", 79);
     let s = String::from_utf8_lossy(&out);
     // "hello" (5) + pad to 79 + CRLF
     assert!(s.starts_with("hello"));
@@ -30,7 +30,7 @@ fn test_careful_plain_line_padded_to_79() {
 #[test]
 fn test_careful_control_chars_caret_notation() {
     let mut out = Vec::new();
-    fputs_careful(&mut out, b"a\x01\x02b\n");
+    fputs_careful(&mut out, b"a\x01\x02b\n", 79);
     let s = String::from_utf8_lossy(&out);
     assert!(s.contains("a^A^Bb"));
 }
@@ -38,7 +38,7 @@ fn test_careful_control_chars_caret_notation() {
 #[test]
 fn test_careful_nul_truncates() {
     let mut out = Vec::new();
-    fputs_careful(&mut out, b"abc\0def\n");
+    fputs_careful(&mut out, b"abc\0def\n", 79);
     let s = String::from_utf8_lossy(&out);
     assert!(s.contains("abc"));
     assert!(!s.contains("def"));
@@ -47,7 +47,7 @@ fn test_careful_nul_truncates() {
 #[test]
 fn test_careful_tab_advances_to_stop() {
     let mut out = Vec::new();
-    fputs_careful(&mut out, b"\t\n");
+    fputs_careful(&mut out, b"\t\n", 79);
     // tab at col 0 -> next stop 8; pad to 79 then CRLF
     let s = String::from_utf8_lossy(&out);
     assert!(s.starts_with('\t'));
@@ -57,7 +57,7 @@ fn test_careful_tab_advances_to_stop() {
 #[test]
 fn test_careful_wraps_at_79() {
     let mut out = Vec::new();
-    fputs_careful(&mut out, &[b'x'; 100]);
+    fputs_careful(&mut out, &[b'x'; 100], 79);
     // 79 chars then wrap: padding + CRLF mid-stream
     let s = String::from_utf8_lossy(&out);
     assert!(s.contains("\r\n"));

@@ -89,7 +89,7 @@ pub fn wall_targets(path: &str) -> Vec<UtEntry> {
 /// fputs_careful(s, fp, '^', true, 79): emit `s` with control characters
 /// rendered safely, wrapping/padding lines to TERM_WIDTH with CRLF.
 /// Processes raw bytes and stops at the first NUL (strlen semantics).
-pub fn fputs_careful(out: &mut Vec<u8>, s: &[u8]) {
+pub fn fputs_careful(out: &mut Vec<u8>, s: &[u8], soft_width: usize) {
     // strlen(s): everything after the first NUL is invisible to C.
     let end = s.iter().position(|&b| b == 0).unwrap_or(s.len());
     let bytes = &s[..end];
@@ -106,12 +106,14 @@ pub fn fputs_careful(out: &mut Vec<u8>, s: &[u8]) {
             col -= 1;
         }
 
-        if col >= TERM_WIDTH as i64 || c == b'\n' {
-            let pad = TERM_WIDTH as i64 - col;
-            for _ in 0..pad.max(0) {
-                out.push(b' ');
+        if (soft_width != 0 && col >= soft_width as i64) || c == b'\n' {
+            if soft_width != 0 {
+                let pad = soft_width as i64 - col;
+                for _ in 0..pad.max(0) {
+                    out.push(b' ');
+                }
+                col = 0;
             }
-            col = 0;
             out.extend_from_slice(b"\r\n");
             if c == b'\n' {
                 i += 1;
@@ -394,12 +396,12 @@ fn read_message(fname: Option<&str>, mvec: Option<&[String]>) -> Vec<u8> {
     let mut start = 0usize;
     for (i, &b) in input.iter().enumerate() {
         if b == b'\n' {
-            fputs_careful(&mut out, &input[start..=i]);
+            fputs_careful(&mut out, &input[start..=i], TERM_WIDTH);
             start = i + 1;
         }
     }
     if start < input.len() {
-        fputs_careful(&mut out, &input[start..]);
+        fputs_careful(&mut out, &input[start..], TERM_WIDTH);
     }
     out
 }
