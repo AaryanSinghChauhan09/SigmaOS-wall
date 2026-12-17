@@ -23,3 +23,7 @@ cargo fmt --check
 ## Component notes
 
 - wall(1)-compatible message broadcast to all users
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-wall-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
