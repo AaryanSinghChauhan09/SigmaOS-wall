@@ -1,6 +1,6 @@
 ---
 name: sigmaos-wall-maintenance
-description: Maintain SigmaOS-wall (system): wall(1)-compatible message broadcast to all users
+description: "Maintain SigmaOS-wall (system): wall(1)-compatible message broadcast to all users"
 ---
 
 # SigmaOS-wall Maintenance & Parity Skill
