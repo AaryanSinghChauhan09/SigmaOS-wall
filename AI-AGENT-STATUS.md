@@ -18,7 +18,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Origin:** (no origin)
 - **Unpushed commits:** 0
-- **Registry:** NOT in COMPONENTS.toml
+- **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** wall, sigmaos-wall
 - **Depends on:** —
