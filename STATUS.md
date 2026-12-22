@@ -17,7 +17,7 @@
 
 ## Contract
 
-- Provides:  wall, sigmaos-wall
+- Provides:  `wall`, `sigmaos-wall`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
