@@ -3,7 +3,7 @@
 ## Component
 
 - **Name:** SigmaOS-wall
-- **Description:** wall(1)-compatible logged-in users reporter
+- **Description:** wall(1)-compatible message broadcast to all users
 - **Manifest:** `COMPONENT.toml`
 - **Agent rules:** `AGENTS.md`
 
