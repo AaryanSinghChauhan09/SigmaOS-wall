@@ -6,7 +6,7 @@ wall(1)-compatible message broadcast to all users
 
 SigmaOS-wall is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `wall` `sigmaos-wall`
+**Provides:** `wall`, `sigmaos-wall`
 
 **Depends on:** (none)
 
