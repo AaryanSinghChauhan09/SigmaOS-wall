@@ -13,7 +13,7 @@
 - Verification gates: `cargo build`, `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check`.
 - Tests: 16 AAA-pattern integration tests under `tests/` covering fputs_careful escaping/wrapping/NUL truncation, makemsg banner structure, group/timeout validation, and CLI paths.
 - Differential verification: byte-identical stdout/stderr/exit status vs GNU coreutils `wall` 9.4 across all options (`-a -b -d -H -l -p -q -r -s -t -T -u`, `--lookup`, `-m`/`am i`) on `/var/run/utmp` and `/var/log/wtmp`, plus help/version/error paths.
-- Faithful port of util-linux `wall.c` + `ttymsg.c` + `carefulputc.h`: utmp USER_PROCESS scan, makemsg banner/message builder, fputs_careful control-char escaping with 79-col CRLF wrapping, getgrnam/getgrouplist filtering, and the ttymsg nonblocking-write/fork-timeout engine.
+- SigmaOS-native `wall` + `ttymsg` + `carefulputc`: utmp USER_PROCESS scan, makemsg banner/message builder, fputs_careful control-char escaping with 79-col CRLF wrapping, getgrnam/getgrouplist filtering, and the ttymsg nonblocking-write/fork-timeout engine.
 
 ## Contract
 
