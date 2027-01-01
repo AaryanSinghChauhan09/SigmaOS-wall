@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: wall(1)-compatible message broadcast to all users
- wall(1)-compatible message broadcast to all users
+ SigmaOS component: wall(1)-compatible message broadcast to all users
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
