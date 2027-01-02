@@ -1,6 +1,7 @@
 ## SigmaOS-wall
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-wall — Development Plan
 - [wall_Wiki](wall_Wiki.md) — SigmaOS-wall Component Wiki
 
 ## Fleet
